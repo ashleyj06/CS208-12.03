@@ -39,10 +39,11 @@ sudo mysql -u root -p < ./setup_scripts/create_demo_table.sql
 ```
 ## Install Dependencies
 Install the required dependencies using npm:
-bash
+```bash
 npm install
-
+```
 ## Run Application
 Start the application using the following command:
-bash
+```bash
 npm start
+```
