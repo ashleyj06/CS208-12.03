@@ -11,9 +11,16 @@ block content
         span Completed
       else
         span Not Completed
+      form(method='POST' action='/edit')
+        input(type='hidden', name='id', value=val.id)
+        input(type='text', name='task', value=val.task)
+        button(type='submit') Save
       form(method='POST' action='/delete')
         input(type='hidden', name='id', value=val.id)
         button(type='submit') Delete
+      form(method='POST' action='/complete')
+        input(type='hidden', name='id', value=val.id)
+        button(type='submit') Complete
 
   hr
   h2 Add a new task

@@ -19,6 +19,9 @@ router.get('/', function(req, res, next){
 
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
+    if(!task || task.trim() == ''){
+      return res.redirect('/');
+    }
     try {
       req.db.query('INSERT INTO todos (task) VALUES (?);', [task], (err, results) => {
         if (err) {
@@ -51,6 +54,36 @@ router.post('/delete', function (req, res, next) {
         console.error('Error deleting todo:', error);
         res.status(500).send('Error deleting todo:');
     }
+});
+
+router.post('/complete', function(req, res, next){
+  const{id}= req.body;
+  req.db.query(
+    'UPDATE todos SET completed = 1 WHERE id = ?;',
+    [id],
+    (err,results)=> {
+      if(err){
+        console.error(err);
+        return res.status(500).send('Error completing task');
+      }
+      res.redirect('/');
+    }
+  )
+});
+
+router.post('/edit', function(req,res,next){
+  const{id,task} = req.body;
+  req.db.query(
+    'UPDATE todos SET task = ? WHERE id =?;',
+    [task,id],
+    (err, results) => {
+      if(err){
+        console.error(err);
+        return res.status(500).send('Error updating task');
+      }
+      res.redirect('/');
+    }
+  )
 });
 
 module.exports = router;
